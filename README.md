@@ -2,6 +2,25 @@
 
 The official [draw.io](https://www.draw.io) MCP (Model Context Protocol) server that enables LLMs to create and open diagrams in the draw.io editor.
 
+## Quick Start
+
+**Global installation (recommended for Claude Code users):**
+
+```bash
+git clone https://github.com/jgraph/drawio-mcp.git
+cd drawio-mcp
+cd mcp-tool-server && npm install && cd ..
+./install.sh  # or install.ps1 on Windows
+```
+
+This installs both the MCP server and skill globally, making them available in **all your projects**.
+
+**📖 Documentation:**
+- **[Quick Start](QUICKSTART.md)** — Get started in 5 minutes
+- **[Full Installation Guide](INSTALL.md)** — Detailed instructions, troubleshooting, and platform-specific notes
+
+---
+
 ## Four Ways to Create Diagrams
 
 This repository offers four approaches for integrating draw.io with AI assistants. Pick the one that fits your setup:
@@ -59,6 +78,26 @@ A Claude Code skill that generates native `.drawio` files, with optional export 
 By default, the skill writes a `.drawio` file and opens it in draw.io. Mention a format in your request (`/drawio png ...`) to export using the draw.io desktop CLI with `--embed-diagram`.
 
 **[Full documentation →](skill-cli/README.md)**
+
+### Global Installation (Recommended)
+
+Install both the MCP server and skill globally so they're available in **all your projects**:
+
+```bash
+# On macOS/Linux/WSL2
+./install.sh
+
+# On Windows (PowerShell)
+.\install.ps1
+```
+
+This installs:
+- **Skill** → `~/.claude/skills/drawio/` (works in any project)
+- **MCP plugin** → `~/.claude/plugins/custom/drawio/` (global MCP server)
+
+Restart Claude Code after installation. Now you can use `/drawio` and MCP tools in any project directory.
+
+> **Note:** Requires `"enableAllProjectMcpServers": true` in `~/.claude/settings.json` (default in Claude Code 1.0+).
 
 ---
 
